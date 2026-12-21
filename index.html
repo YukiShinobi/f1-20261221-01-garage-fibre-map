@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Garage fibre map · Timing distribution</title>
+<link rel="stylesheet" href="garage.css">
+<script defer src="fibre.js"></script>
+<script defer src="evidence.js"></script>
+<script defer src="example.js"></script>
+<script defer src="garage.js"></script>
+</head>
+<body>
+<header><span class="kicker">Pit wall &nbsp; / &nbsp; Timing distribution</span>
+<div class="actions">
+<button id="reset">Reset example</button>
+<button id="load">Open local JSON</button><input type="file" id="file" accept=".json" hidden>
+<button id="save">Save audit ↓</button>
+</div></header>
+<main>
+<div class="heading"><div><h1>Garage fibre map</h1><p id="source"></p></div>
+<label>Patch scan <select id="round"></select></label></div>
+<p id="error" role="alert" hidden></p>
+<div id="content">
+<section id="map">
+<div class="strip"><h2>01 &nbsp; Signal paths</h2>
+<label>Simulate outage <select id="cut"></select></label></div>
+<div id="diagram" tabindex="0" aria-label="Planned connections from feed to receivers"></div>
+<p id="status" role="status"></p>
+</section>
+<div class="split">
+<section><h2>02 &nbsp; Optical margins</h2><p>Per span in dB · active ports reset the budget</p><div id="spans"></div></section>
+<section><h2>03 &nbsp; Patch review</h2><p id="ready"></p><div id="checks"></div><div id="diff"></div></section>
+</div>
+<section id="pairs"><h2>04 &nbsp; Receiver selection</h2><div id="recommend"></div><div id="ranking"></div></section>
+<section id="gaps"><h2>05 &nbsp; Packet evidence</h2>
+<p>A compatible outage is only a hypothesis. Late arrivals count against the deadline but stay out of the missing set.</p>
+<div id="events"></div></section>
+</div>
+<footer>Offline study · No network probes · Verify wiring and instrument readings independently before use.</footer>
+</main>
+</body></html>

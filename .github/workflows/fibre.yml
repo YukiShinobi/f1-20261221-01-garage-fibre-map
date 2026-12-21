@@ -1,0 +1,25 @@
+name: Garage timing rehearsal
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test fibre.test.js
+      - uses: actions/checkout@v4
+        with:
+          repository: YukiShinobi/f1-20261221-17-multicast-loss-map
+          ref: 069dae2042cbc119cb56238184883696d569583f
+          path: local/loss
+          persist-credentials: false
+      - run: node check_capture.cjs local/loss
+      - run: npm install --ignore-scripts --no-save --package-lock=false playwright@1.62.1
+      - run: CHROME_PATH=/usr/bin/google-chrome node check_browser.cjs
